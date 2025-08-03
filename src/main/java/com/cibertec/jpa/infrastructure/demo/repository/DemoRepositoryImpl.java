@@ -56,4 +56,9 @@ public class DemoRepositoryImpl implements DemoRepository {
     public Page<DemoEntity> todosLosDemosPage(Pageable pageable) {
         return demoRepositoryJpa.findByNombreContaining("pademo", pageable);
     }
+
+    @Override
+    public Page<DemoEntity> demosPage(String nombre, String asto, Pageable pageable) {
+        return demoRepositoryJpa.buscarPorNombrePaginado(nombre, asto, pageable);
+    }
 }

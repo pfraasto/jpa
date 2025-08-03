@@ -16,4 +16,6 @@ public interface DemoRepository {
     DemoModel guardar(DemoModel model);
 
     Page<DemoEntity> todosLosDemosPage(Pageable pageable);
+
+    Page<DemoEntity> demosPage(String nombre,String asto, Pageable pageable);
 }

@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -26,8 +27,13 @@ public class Init {
 //        List<DemoModel> lista = demoService.demos();
 //        lista.forEach(d -> log.info("Data sin paginar: {}", d.toString()));
 
-        Pageable pageable = PageRequest.of(6, 10);
-        Page<DemoEntity> paginado = demoService.demosPage(pageable);
+//        Pageable pageable = PageRequest.of(6, 10);
+//        Page<DemoEntity> paginado = demoService.demosPage(pageable);
+//
+//        paginado.forEach(p -> log.info("Data paginada: {}", p.toString()));
+
+        Pageable pageable = PageRequest.of(0, 50, Sort.by("descripcion").ascending());
+        Page<DemoEntity> paginado = demoService.demosPage("pademo","admin", pageable);
 
         paginado.forEach(p -> log.info("Data paginada: {}", p.toString()));
 

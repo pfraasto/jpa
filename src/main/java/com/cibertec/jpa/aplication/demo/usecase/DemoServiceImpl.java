@@ -42,4 +42,9 @@ public class DemoServiceImpl implements DemoService {
     public Page<DemoEntity> demosPage(Pageable pageable) {
         return demoRepository.todosLosDemosPage(pageable);
     }
+
+    @Override
+    public Page<DemoEntity> demosPage(String nombre, String asto, Pageable pageable) {
+        return demoRepository.demosPage(nombre, asto, pageable);
+    }
 }

@@ -16,4 +16,6 @@ public interface DemoService {
     List<DemoModel> demos();
 
     Page<DemoEntity> demosPage(Pageable pageable);
+
+    Page<DemoEntity> demosPage(String nombre,String asto, Pageable pageable);
 }
